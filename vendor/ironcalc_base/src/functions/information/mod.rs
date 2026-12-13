@@ -304,7 +304,7 @@ impl<'a> Model<'a> {
             Node::TableNameKind(name) => {
                 // Now let's see if it is a table
                 for (table_name, table) in &self.workbook.tables {
-                    if table_name == name {
+                    if table_name.to_lowercase() == name.to_lowercase() {
                         if let Some(sheet_index) = self.get_sheet_index_by_name(&table.sheet_name) {
                             return CalcResult::Number(sheet_index as f64 + 1.0);
                         } else {
@@ -407,7 +407,13 @@ impl<'a> Model<'a> {
                     };
                 }
             }
-            Node::TableNameKind(name) if self.workbook.tables.contains_key(name) => {
+            Node::TableNameKind(name)
+                if self
+                    .workbook
+                    .tables
+                    .keys()
+                    .any(|table_name| table_name.to_lowercase() == name.to_lowercase()) =>
+            {
                 return CalcResult::Number(1.0);
             }
             _ => {}

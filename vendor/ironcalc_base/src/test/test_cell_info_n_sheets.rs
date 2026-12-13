@@ -109,12 +109,16 @@ fn sheets_defined_name_and_table() {
     model._set("A1", "=SHEETS(MyName)");
     model._set("A2", "=SHEETS(Table1)");
     model._set("A3", "=SHEETS(MyRange)");
+    model._set("A4", "=SHEETS(table1)");
+    model._set("A5", "=SHEET(table1)");
 
     model.evaluate();
 
     assert_eq!(model._get_text("A1"), *"1");
     assert_eq!(model._get_text("A2"), *"1");
     assert_eq!(model._get_text("A3"), *"1");
+    assert_eq!(model._get_text("A4"), *"1");
+    assert_eq!(model._get_text("A5"), *"2");
 }
 
 #[test]
